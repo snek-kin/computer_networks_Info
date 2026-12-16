@@ -1,0 +1,88 @@
+:root{--bg:#05060d;--cy:#00f0ff;--vi:#9d4dff;--mg:#ff2bd6;--gr:#b6ff3b;--tx:#e8f7ff;--dim:#93a2c0;--acc:#00f0ff;--acc2:#ff2bd6;--panel:rgba(12,16,34,.72);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#000;color:var(--tx);font-family:"Space Grotesk",system-ui,"Segoe UI",Arial,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid var(--gr);outline-offset:4px}
+
+/* Сцена фиксирована 1920x1080 и масштабируется под любой экран (16:9, 1366x768, превью) */
+#letter{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#000}
+#stage{position:relative;width:1920px;height:1080px;flex:none;overflow:hidden;background:var(--bg);transform-origin:50% 50%}
+#bg{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:0}
+
+.slide{position:absolute;inset:0;z-index:1;padding:96px 130px 170px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateY(40px) scale(.97);filter:blur(8px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1),filter .9s ease,visibility .9s}
+.slide.on{opacity:1;visibility:visible;transform:none;filter:none}
+.slide.center{align-items:center;text-align:center}
+
+.kicker{font:700 19px Orbitron,sans-serif;letter-spacing:.25em;color:var(--acc);text-transform:uppercase;margin-bottom:20px}
+h1{font:800 132px/.95 Orbitron,sans-serif;background:linear-gradient(90deg,var(--cy),var(--vi) 55%,var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(0,240,255,.25))}
+h1.thanks{font-size:104px;line-height:1.05}
+h2{font:800 54px/1.1 Orbitron,sans-serif;color:#fff;margin-bottom:28px;text-shadow:0 0 28px rgba(157,77,255,.45)}
+h3{font:700 28px Orbitron,sans-serif;color:var(--acc);margin-bottom:12px}
+.lead{font-size:25px;line-height:1.45;color:#d6e4f7;max-width:1350px;margin-bottom:34px}
+.note{margin-top:20px;font-size:19px;line-height:1.4;color:var(--dim);max-width:1400px}
+.cap{font-size:21px;line-height:1.4;color:#cdd9ee;margin:12px 0 14px;min-height:76px}
+
+.card{background:var(--panel);border:2px solid rgba(0,240,255,.28);border-radius:22px;padding:30px 34px;box-shadow:0 0 36px rgba(0,240,255,.07);transition:border-color .4s,box-shadow .4s}
+.card b{display:block;font:700 24px Orbitron,sans-serif;color:var(--acc);margin-bottom:14px}
+.card span{display:block;font-size:22px;line-height:1.42;color:#cdd9ee}
+.stack{display:grid;gap:22px;width:1000px;margin-bottom:12px}
+.stack .card{display:flex;gap:30px;align-items:center}
+.stack .card b{margin:0;min-width:300px}
+.stack .card span{flex:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.split{display:grid;grid-template-columns:1.45fr 1fr;gap:44px;align-items:center}
+
+.rl{margin-top:22px;background:linear-gradient(90deg,rgba(255,43,214,.18),rgba(0,240,255,.06));border-left:8px solid var(--mg);border-radius:18px;padding:20px 26px;font-size:22px;line-height:1.42;color:#e8f1ff}
+.rl b{display:block;font:700 16px Orbitron,sans-serif;letter-spacing:.2em;color:var(--mg);margin-bottom:8px}
+
+.tabs{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:28px}
+.tab,.dev{min-height:58px;padding:10px 22px;border-radius:999px;border:2px solid rgba(0,240,255,.35);background:rgba(5,6,13,.75);font:700 19px Orbitron,sans-serif;letter-spacing:.05em;transition:.25s}
+.tab small{display:block;font:400 16px "Space Grotesk",sans-serif;letter-spacing:0;opacity:.75;margin-top:2px}
+.tab:hover,.dev:hover{border-color:var(--cy)}
+.tab.on,.dev.on{border-color:var(--gr);color:var(--gr);box-shadow:0 0 24px rgba(182,255,59,.4);background:rgba(182,255,59,.08)}
+.devs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.dev{font-size:18px;padding:8px 12px;border-radius:18px;min-height:70px}
+.chip{display:inline-block;font:700 16px Orbitron,sans-serif;letter-spacing:.15em;color:var(--mg);border:2px solid var(--mg);border-radius:8px;padding:6px 12px;margin-bottom:16px}
+
+.stagebox{background:rgba(5,6,13,.18);border:2px solid rgba(0,240,255,.25);border-radius:24px;padding:14px}
+.stagebox canvas{display:block;width:100%;height:auto}
+.col{border-radius:24px;padding:10px;border:2px solid transparent;transition:.4s}
+.col.focus,.card.focus{border-color:var(--mg);box-shadow:0 0 40px rgba(255,43,214,.35)}
+
+.author{position:absolute;right:130px;bottom:150px;text-align:right;font:400 19px "Space Grotesk",sans-serif;color:var(--dim)}
+.author b{display:block;font:700 26px Orbitron,sans-serif;color:#fff;margin-top:6px}
+.author.c{left:0;right:0;text-align:center;bottom:170px}
+
+#nav{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:16px}
+.ctl{position:fixed;z-index:5;width:76px;height:76px;border-radius:50%;border:1px solid rgba(0,240,255,.4);background:rgba(5,6,13,.28);backdrop-filter:blur(6px);box-shadow:0 0 18px rgba(0,240,255,.12);color:var(--cy);font-size:38px;line-height:1;display:grid;place-items:center;transition:.25s}
+.ctl:hover,.ctl:active{background:rgba(255,43,214,.12);border-color:var(--mg);color:var(--mg);box-shadow:0 0 24px rgba(255,43,214,.3)}
+#prev{left:32px;bottom:32px}
+#next{right:32px;bottom:32px}
+#fs{top:32px;right:32px;width:58px;height:58px;font-size:24px}
+#dots{display:flex;gap:12px;align-items:center}
+.dot{width:12px;height:12px;min-width:12px;border-radius:50%;background:rgba(147,162,192,.3);transition:.3s;padding:0}
+.dot.on{background:var(--cy);box-shadow:0 0 10px var(--cy);transform:scale(1.2)}
+#count{font:600 18px Orbitron,sans-serif;color:rgba(147,162,192,.75);min-width:90px;text-align:center}
+#stepInd{position:fixed;top:36px;left:36px;z-index:5;opacity:0;transform:translateY(-6px);transition:.4s;pointer-events:none;min-width:260px}
+#stepInd.show{opacity:1;transform:none}
+#stepTxt{display:block;font:600 16px Orbitron,sans-serif;color:var(--gr);margin-bottom:8px;letter-spacing:.06em}
+#stepTrack{height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+#stepBar{display:block;height:100%;width:0;background:var(--gr);box-shadow:0 0 10px var(--gr);transition:width .5s}
+#prog{position:fixed;left:0;top:0;height:6px;width:0;background:linear-gradient(90deg,var(--cy),var(--mg));z-index:6;transition:width .5s}
+
+@media (prefers-reduced-motion:reduce){.slide,.card,.col{transition:none}}
+
+/* 3D-холсты показываются только при наличии WebGL; иначе работают 2D-схемы */
+.stagebox canvas.c3d{display:none}
+body.has3d .stagebox canvas.c3d{display:block}
+body.has3d .stagebox canvas#devC,body.has3d .stagebox canvas#cabC{display:none}
+
+/* авторы на титуле: компактный блок, не доминирует над заголовком */
+.author p{margin-top:8px;font-size:19px;color:var(--dim)}
+.author p b{display:inline;font:700 22px Orbitron,sans-serif;color:#fff}
+/* 3D-глобус: отдельный холст поверх фона, под текстом слайдов */
+#globe3d{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:0;pointer-events:none}
+/* финальный текст: плавное появление, затем подзаголовок */
+@keyframes rise{from{opacity:0;transform:translateY(36px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.slide.center.on h1.thanks{animation:rise 1.8s .3s cubic-bezier(.2,.7,.2,1) both}
+.slide.center.on .lead{animation:rise 1.8s .9s cubic-bezier(.2,.7,.2,1) both}
